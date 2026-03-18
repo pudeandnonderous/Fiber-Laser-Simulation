@@ -13,8 +13,8 @@ for ref read:
 3) A. A. Rieznik, A. M. Heidt, P. G. Konig, V. A. Bettachini and D. F. Grosz, "Optimum Integration Procedures for Supercontinuum Simulation," in IEEE Photonics Journal, vol. 4, no. 2, pp. 552-560, April 2012, doi: 10.1109/JPHOT.2012.2188281.
 
 Support for the NOLM based figure-8 laser structure is provided with a specialised function of the same name.
-The code is still a work in progress with plans of adding support for NALM & NAbLM based lasers and functions 
-relating to further analysis of the outputs of the simulation.
+The code is still a work in progress with plans of adding support for NALM & NAbLM based lasers and additional
+tools for post-simulation analysis and visualization
 
 This code was written as part of my Master's Research Project at the Defence Institute of Advanced Technology (DIAT), Pune-India
 for my degree in Applied Physics-Photonics.
