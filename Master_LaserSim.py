@@ -2,13 +2,22 @@
 # coding: utf-8
 """
 The following code can be used to simulate the dynamics of all-fiber ultrafast lasers. The simulation has the 
-scale of ps in time, THz in frequency, fiber length in Km.
+scale of ps in time, THz in frequency & fiber length in Km.
+
+Propagation in fiber is simulated using the extended Nonlinear Schrodinger Equation which is solved with a finite-difference scheme,
+specifically, RK4 in the Interaction Picture Method with the Nonlinear Operator in the Fourier Domain. Adaptive stepsize scheme is 
+implemented using the Conserved Quantity Error Method.
+for ref read: 
+1) Johan Hult, "A Fourth-Order Runge–Kutta in the Interaction Picture Method for Simulating Supercontinuum Generation in Optical Fibers," J. Lightwave Technol. 25, 3770-3775 (2007)
+2) Alexander M. Heidt, "Efficient Adaptive Step Size Method for the Simulation of Supercontinuum Generation in Optical Fibers," J. Lightwave Technol. 27, 3984-3991 (2009)
+3) A. A. Rieznik, A. M. Heidt, P. G. Konig, V. A. Bettachini and D. F. Grosz, "Optimum Integration Procedures for Supercontinuum Simulation," in IEEE Photonics Journal, vol. 4, no. 2, pp. 552-560, April 2012, doi: 10.1109/JPHOT.2012.2188281.
+
 Support for the NOLM based figure-8 laser structure is provided with a specialised function of the same name.
 The code is still a work in progress with plans of adding support for NALM & NAbLM based lasers and functions 
 relating to further analysis of the outputs of the simulation.
 
 This code was written as part of my Master's Research Project at the Defence Institute of Advanced Technology (DIAT), Pune-India
-for my degree in Applied Physics-Potonics.
+for my degree in Applied Physics-Photonics.
 
 """
 
@@ -54,6 +63,9 @@ fftfreq = _fftfreq
 
 
 def gpu():
+    """
+    Function for intialising CuPy backend
+    """
     global xp, fft, ifft, fftshift, fftfreq
 
     import cupy as cp
@@ -72,6 +84,10 @@ def gpu():
 
 
 def cpu():
+    """
+    Function for intialising NumPy backend
+    NOTE: If no backend is specified then the default backend intialised is Numpy and SciPy
+    """
     global xp, fft, ifft, fftshift, fftfreq
 
     import numpy as np
@@ -122,7 +138,7 @@ class Experiment:
     folder of choice. One can (and should) freely modify the file path and naming convention in the __init__ function
     according to their convenience.
     """
-    def __init__(self, gain_typ, gain_val, Psat_dBm_val, BPF_val, base_dir= r"D:\Main\Thesis_Plots", name=None):
+    def __init__(self, gain_typ, gain_val, Psat_dBm_val, BPF_val, base_dir= r"D:\Your\File\Path", name=None):
         """
         Parameters
         ----------
